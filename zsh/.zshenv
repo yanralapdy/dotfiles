@@ -30,6 +30,8 @@ if [[ -z "$NODE_PATH" ]]; then
 fi
 
 export KIRO_HOME="$HOME/.config/kiro"
+# Prevent kiro-cli-term from wrapping Herdr panes in a nested PTY (breaks Herdr agent detection)
+[[ "${HERDR_ENV:-}" == "1" ]] && export PROCESS_LAUNCHED_BY_Q=1
 [[ -f "$HOME/.cargo/env" ]] && . "$HOME/.cargo/env"
 
 # Neovim (Ubuntu/local install) - must be early in PATH

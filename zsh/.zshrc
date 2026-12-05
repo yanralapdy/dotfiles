@@ -256,7 +256,7 @@ if command -v copilot &> /dev/null; then
     alias co="copilot"
     alias cop="copilot -p"
     alias coy="copilot --yolo"
-    source <(copilot completion zsh | sed '$d')
+    source <(copilot completion zsh)
     compdef _copilot copilot
 fi
 
@@ -346,7 +346,7 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 
 # Added by Antigravity CLI installer
-export PATH="/Users/tnkapdy/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 
 alias vpn-up="sudo openvpn --config ~/brain-dump/local_files/premiro/openvpn-license/profile-userlocked-apdy.ovpn --auth-user-pass ~/.vpn-auth --data-ciphers AES-256-GCM:AES-128-GCM:CHACHA20-POLY1305:AES-256-CBC --daemon"
