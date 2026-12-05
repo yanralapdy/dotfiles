@@ -160,4 +160,5 @@ if [[ "$show_video" != true ]]; then
 fi
 
 echo "Connected to $serial — launching scrcpy mouse & keyboard control (press Left Option to release cursor)..."
-scrcpy -s "$serial" ${video_flags[@]+"${video_flags[@]}"} -KM ${scrcpy_args[@]+"${scrcpy_args[@]}"}
+# Keep screen on while connected (works on battery, unlike -w); scrcpy restores the timeout on exit
+scrcpy -s "$serial" ${video_flags[@]+"${video_flags[@]}"} -KM --screen-off-timeout=86400 ${scrcpy_args[@]+"${scrcpy_args[@]}"}

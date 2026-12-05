@@ -64,7 +64,7 @@ remove_path() {
       echo "  [dry-run] would remove $target ($size)"
     else
       echo "  Removing $target ($size)"
-      rm -rf "$target"
+      rm -rf "$target" 2>/dev/null || true
     fi
   fi
 }
