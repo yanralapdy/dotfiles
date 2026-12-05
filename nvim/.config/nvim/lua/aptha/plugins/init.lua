@@ -77,6 +77,15 @@ return {
         lazy = false,
         init = function()
             vim.g.tmux_navigator_disable_netrw_workaround = 1
+            vim.g.tmux_navigator_no_mappings = 1
+        end,
+        config = function()
+            -- herdr-aware wrapper; falls back to TmuxNavigate* inside tmux
+            local nav = require("aptha.navigate")
+            nav.map("<c-h>", "left")
+            nav.map("<c-j>", "down")
+            nav.map("<c-k>", "up")
+            nav.map("<c-l>", "right")
         end,
         cmd = {
             "TmuxNavigateLeft",
@@ -87,10 +96,6 @@ return {
             "TmuxNavigatorProcessList",
         },
         keys = {
-            { "<c-h>",  "<cmd><C-U>TmuxNavigateLeft<cr>" },
-            { "<c-j>",  "<cmd><C-U>TmuxNavigateDown<cr>" },
-            { "<c-k>",  "<cmd><C-U>TmuxNavigateUp<cr>" },
-            { "<c-l>",  "<cmd><C-U>TmuxNavigateRight<cr>" },
             { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
         },
     },

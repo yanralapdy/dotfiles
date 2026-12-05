@@ -25,7 +25,7 @@ git clone git@github.com:yanralapdy/dotfiles.git ~/.dotfiles
 cd ~/.dotfiles
 
 # stow the directory
-stow zsh kitty tmux nvim karabiner yazi shellscript kiro pi
+stow zsh kitty tmux herdr nvim karabiner yazi shellscript kiro pi
 ```
 
 > Cross-platform: configs work on both macOS and Ubuntu/WSL. Paths use `$HOME`/`~`
@@ -45,6 +45,17 @@ git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 # Then inside tmux:
 # Press prefix + I (default prefix is Ctrl-b) to install all plugins
 ```
+### Herdr (tmux-style multiplexer)
+```bash
+# ~/.config/herdr holds runtime state, so back up/remove an existing config.toml first
+stow herdr
+# vim-aware ctrl+h/j/k/l (vim-tmux-navigator equivalent; needs jq)
+herdr plugin install paulbkim-dev/vim-herdr-navigation --yes
+herdr server reload-config
+```
+Keys mirror tmux.conf: `alt+shift+h/l` tabs, `alt+1..9` workspaces, `ctrl+f` fzf project picker
+(`~/.local/scripts/herdr-new-workspace`). The nvim side lives in `nvim/.config/nvim/lua/aptha/navigate.lua`
+and falls back to tmux when not inside herdr.
 ### Neovim (lazy.nvim – default & recommended)
 Just open Neovim after stowing:
 ```bash

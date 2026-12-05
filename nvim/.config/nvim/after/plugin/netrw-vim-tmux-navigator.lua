@@ -1,10 +1,11 @@
--- Override netrw's C-h and C-l with vim-tmux-navigator after netrw finishes setup
+-- Override netrw's C-h and C-l with tmux/herdr navigation after netrw finishes setup
 local function setup_netrw_maps(buf)
     buf = buf or vim.api.nvim_get_current_buf()
     if not vim.api.nvim_buf_is_valid(buf) then return end
     if vim.bo[buf].filetype ~= 'netrw' then return end
-    vim.keymap.set('n', '<C-h>', '<cmd>TmuxNavigateLeft<cr>', { buffer = buf, silent = true, remap = false })
-    vim.keymap.set('n', '<C-l>', '<cmd>TmuxNavigateRight<cr>', { buffer = buf, silent = true, remap = false })
+    local nav = require('aptha.navigate')
+    nav.map('<C-h>', 'left', { buffer = buf })
+    nav.map('<C-l>', 'right', { buffer = buf })
 end
 
 -- Apply to existing netrw buffers at startup (e.g. `nvim .`)

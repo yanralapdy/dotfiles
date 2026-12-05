@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# herdr counterpart of tmux-new-session: fzf a project dir, focus or create a workspace for it.
+set -euo pipefail
+
+path_list="$HOME/sites $HOME/.config"
+max_depth=5
+herdr="${HERDR_BIN_PATH:-herdr}"
+[ -x "$herdr" ] || herdr=herdr
+
+fd_bin=fd
+command -v fd >/dev/null 2>&1 || fd_bin=fdfind # Debian/Ubuntu package name
+
+# shellcheck disable=SC2086 # path_list is intentionally word-split
+selected=$("$fd_bin" --max-depth "$max_depth" --type d --hidden --exclude .git --exclude node_modules --exclude vendor . $path_list \
+  | fzf --bind tab:up,shift-tab:down) || exit 0
+[ -n "$selected" ] || exit 0
+
+name=$(basename "$selected" | tr . _)
+existing=$("$herdr" workspace list | jq -r --arg n "$name" '.result.workspaces[] | select(.label == $n) | .workspace_id' | head -n1)
+
+if [ -n "$existing" ]; then
+  "$herdr" workspace focus "$existing" >/dev/null
+else
+  "$herdr" workspace create --cwd "$selected" --label "$name" --focus >/dev/null
+fi
