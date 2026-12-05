@@ -22,6 +22,12 @@ resize_pane_down = "prefix+alt+down"
 resize_pane_up = "prefix+alt+up"
 resize_pane_right = "prefix+alt+right"
 
+# prefix+w navigate view: j/k move between spaces, arrows move between panes
+navigate_workspace_up = "k"
+navigate_workspace_down = "j"
+navigate_pane_up = "up"
+navigate_pane_down = "down"
+
 # Vim-aware ctrl+h/j/k/l (vim-tmux-navigator equivalent)
 [[keys.command]]
 key = "ctrl+h"

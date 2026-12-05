@@ -53,7 +53,7 @@ stow herdr
 herdr plugin install paulbkim-dev/vim-herdr-navigation --yes
 herdr server reload-config
 ```
-Keys mirror tmux.conf: `alt+shift+h/l` tabs, `alt+1..9` workspaces, `ctrl+f` fzf project picker
+Keys mirror tmux.conf: `prefix+w` view uses `j/k` for spaces and arrows for panes, `alt+shift+h/l` tabs, `alt+1..9` workspaces, `ctrl+f` fzf project picker
 (`~/.local/scripts/herdr-new-workspace`). The nvim side lives in `nvim/.config/nvim/lua/aptha/navigate.lua`
 and falls back to tmux when not inside herdr.
 ### Neovim (lazy.nvim – default & recommended)
