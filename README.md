@@ -51,6 +51,8 @@ git clone https://github.com/tmux-plugins/tpm ~/.config/tmux/plugins/tpm
 stow herdr
 # vim-aware ctrl+h/j/k/l (vim-tmux-navigator equivalent; needs jq)
 herdr plugin install paulbkim-dev/vim-herdr-navigation --yes
+# prefix+x close with enter/y confirm
+herdr plugin install yanralapdy/herdr-confirm-close --yes
 herdr server reload-config
 ```
 Keys mirror tmux.conf: `prefix+w` view uses `j/k` for spaces and arrows for panes, `alt+shift+h/l` tabs, `alt+1..9` workspaces, `ctrl+f` fzf project picker

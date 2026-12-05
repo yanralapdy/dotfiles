@@ -3,8 +3,11 @@ onboarding = false
 # Mirrors tmux/.config/tmux/tmux.conf (tmux session = herdr workspace, window = tab).
 # Requires the nav plugin on each machine:
 #   herdr plugin install paulbkim-dev/vim-herdr-navigation --yes
+#   herdr plugin install yanralapdy/herdr-confirm-close --yes
 
 [keys]
+# prefix+x goes through the confirm-close plugin (enter/y accept, esc/n cancel)
+close_pane = ""
 # prefix stays ctrl+b like tmux (herdr default)
 split_vertical = "prefix+%"
 split_horizontal = "prefix+\""
@@ -52,6 +55,12 @@ key = "ctrl+l"
 type = "plugin_action"
 command = "vim-herdr-navigation.right"
 description = "navigate right (vim/herdr)"
+
+[[keys.command]]
+key = "prefix+x"
+type = "plugin_action"
+command = "confirm-close.close-pane"
+description = "close pane (enter/y confirm)"
 
 # tmux: bind -n C-f / prefix+f tmux-new-session (fzf project picker)
 [[keys.command]]
