@@ -126,7 +126,12 @@ This gives the human a natural pause point to intervene, ask questions, or redir
 
 ## Phase boundary checkpoints
 
-At the end of each phase (or every 3–4 tasks for large phases), pause:
+At the end of each phase (or every 3–4 tasks for large phases):
+
+1. First invoke the **`e2e-checklist`** skill (`$REAL_HOME/.dotfiles/agents-skills/skills/e2e-checklist/SKILL.md`)
+   passing the confirmed `<e2e_root>` (default `~/brain-dump/e2e`, ask first if not yet confirmed),
+   `<project_name>`, `<plan_name>`, and `<phase_name>` to generate `e2e-checklist.md` + `e2e-checklist.docx`.
+2. Then pause and check in:
 
 ```
 ## ✅ Phase 1 complete — Webhook handler refactor
@@ -136,10 +141,14 @@ Done:
 - T-02: Created `webhooks/handler.ts` with idempotency logic
 - T-03: Redis key table created and verified
 
+E2E Checklist generated:
+- `~/brain-dump/e2e/<project>/<plan>/<phase>/e2e-checklist.md` (run with `/e2e-runner`)
+- `~/brain-dump/e2e/<project>/<plan>/<phase>/e2e-checklist.docx`
+
 Next: Phase 2 — Signature verification (tasks T-04, T-05)
 This will add HMAC-SHA256 verification to all incoming webhook events.
 
-→ Ready to continue? (reply "go" or tell me if you need to review anything first)
+→ Ready to continue? (reply "go", run `/e2e-runner` first, or tell me if you need to review anything)
 ```
 
 **Wait for explicit confirmation before loading the next phase file.**

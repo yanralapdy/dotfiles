@@ -100,7 +100,7 @@ Proposal rounds: {N} | Implementation rounds: {N}
 Moving to T-{XX+1}: {next task title}.
 ```
 
-### 11. Phase checkpoint (after every 3–4 tasks for large plans)
+### 11. Phase checkpoint (at the end of every phase, after Step 4i writes the E2E checklist)
 ```
 ## ✅ Phase {N} complete — {phase name}
 
@@ -108,10 +108,14 @@ Tasks merged:
 - T-{XX}: {one-line outcome}
 - T-{XX}: {one-line outcome}
 
+E2E Checklist generated:
+- `{e2e_root}/{project}/{plan}/{phase}/e2e-checklist.md` (run with `/e2e-runner`)
+- `{e2e_root}/{project}/{plan}/{phase}/e2e-checklist.docx`
+
 Next: Phase {N+1} — {phase name} ({task list})
 {One sentence on what Phase N+1 accomplishes.}
 
-→ Ready to continue?
+→ Ready to continue? (reply "go" or run `/e2e-runner` first)
 ```
 
 ### 12. Blocker

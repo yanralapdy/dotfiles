@@ -43,6 +43,7 @@ loop. The human is in control at every gate.
 | `references/implementation-protocol.md` | Step 4e — when writing real code |
 | `references/status-reporting.md` | Any time you send a progress update to the user |
 | `references/blocker-protocol.md` | When execution hits an assumption, decision, or failure |
+| `e2e-checklist` skill (`../e2e-checklist/SKILL.md`) | Step 2 & Step 4i — confirming E2E root and generating dual `.md` + `.docx` phase checklists |
 
 ---
 
@@ -102,6 +103,7 @@ Also collect git-specific unknowns (see `references/preflight.md` for the full l
 - Base branch for the plan branch (usually `main` or `develop`)
 - MR platform (GitHub / GitLab / Bitbucket / other)
 - Naming conventions if specified in the plan
+- **E2E checklist directory**: Ask the user to confirm the E2E root directory (default `~/brain-dump/e2e`, resolved under `$REAL_HOME`) where phase E2E checklists will be written.
 
 Present all findings before doing anything. Wait for resolution of all hard blockers.
 
@@ -371,7 +373,23 @@ feature/stripe-webhook-refactor is up to date.
 Moving to T-02: Add webhook signature verification.
 ```
 
-Loop back to Step 4a with the next task.
+- If more tasks remain in the current phase → loop back to Step 4a with the next task.
+- If this was the **final task of the current phase** → proceed to Step 4i before starting the next phase.
+
+---
+
+### 4i — Phase completion checkpoint & E2E checklist
+
+When every task in the current phase has been merged and synced into `feature/<feature-name>`:
+
+1. **Generate the phase E2E checklist using the `e2e-checklist` skill** (read `../e2e-checklist/SKILL.md`
+   and follow it in full, targeting the synced plan branch `feature/<feature-name>` and passing
+   the confirmed `<e2e_root>`, `<project_name>`, `<plan_name>`, and `<phase_name>` so already-resolved
+   values aren't re-asked).
+2. Send the Phase Checkpoint message (`references/status-reporting.md`, Message Type 11) linking
+   both `e2e-checklist.md` and `e2e-checklist.docx` and noting `/e2e-runner` can run it now.
+   **Pause and wait for explicit user confirmation** before starting the next phase (or Step 5
+   if this was the final phase).
 
 ---
 
@@ -444,3 +462,8 @@ Optionally annotate `plan.md` with a completion note at the top:
 9. **MR targets are fixed** — Task branches always merge into the plan branch, never
    directly into `main`. The plan branch merges into `main` only after all tasks complete
    and the user decides to land it.
+
+10. **Delegate phase E2E checklists to `e2e-checklist`** — After all tasks in a phase merge
+    into the plan branch, invoke the `e2e-checklist` skill to write `e2e-checklist.md` +
+    `e2e-checklist.docx` in `<e2e_root>/<project>/<plan>/<phase>/` (confirming `<e2e_root>`,
+    default `~/brain-dump/e2e`, first) and pause at the phase checkpoint before starting the next phase.

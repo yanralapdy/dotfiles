@@ -34,6 +34,7 @@ never silently push past a blocker.
 | `references/execution-protocol.md` | Step 3 — when starting each task or phase |
 | `references/status-reporting.md` | Any time you send a progress update to the user |
 | `references/blocker-protocol.md` | When execution hits an assumption, decision, or failure |
+| `e2e-checklist` skill (`../e2e-checklist/SKILL.md`) | Step 2 & Step 3d — confirming E2E root and generating dual `.md` + `.docx` phase checklists |
 
 ---
 
@@ -88,6 +89,7 @@ Scan every `plan-details/` file listed in the execution order and collect:
 - Every `❓ OPEN:` block
 - Every `[TBD: ...]` placeholder
 - Every `Decision D-XX` marked as 🔴 Blocking in `open-decisions.md` (if it exists)
+- **E2E checklist directory**: Ask the user to confirm the E2E root directory (default `~/brain-dump/e2e`, resolved under `$REAL_HOME`) where phase E2E checklists will be written.
 
 Do this scan quickly — read each file enough to extract the flags, don't deeply process
 the task content yet.
@@ -144,13 +146,20 @@ For each task:
 - Check the task's **"Done when"** criteria — explicitly confirm each one is satisfied
 - If a criterion can't be satisfied, invoke `references/blocker-protocol.md`
 
-### 3d. Phase boundary checkpoint
-At the end of each phase (or after every 3–4 tasks for large phases), pause and
-check in with the user using the checkpoint format from `references/status-reporting.md`.
+### 3d. Phase boundary checkpoint & E2E checklist
+At the end of each phase (or after every 3–4 tasks for large phases):
+
+1. **Generate the phase E2E checklist using the `e2e-checklist` skill** (read `../e2e-checklist/SKILL.md`
+   and follow it in full, passing the confirmed `<e2e_root>`, `<project_name>`, `<plan_name>`,
+   and `<phase_name>` so it does not re-ask values already resolved in Step 1–2):
+   - Produces both `e2e-checklist.md` (medium-model-ready) and `e2e-checklist.docx` inside
+     `<e2e_root>/<project_name>/<plan_name>/<phase_name>/`.
+2. **Pause and check in** with the user using the checkpoint format from `references/status-reporting.md`.
 
 **Never advance to the next phase without explicit confirmation** from the user.
 The checkpoint message must:
 - State what was completed in this phase
+- Link the generated `e2e-checklist.md` and `e2e-checklist.docx` (and note `/e2e-runner` can run it)
 - State what comes next
 - Ask for the go-ahead: "Ready to move to Phase 2 (database migration)?"
 
@@ -222,3 +231,8 @@ These apply throughout the entire execution, at every step:
 6. **Respect out-of-scope** — If the user asks to do something the plan explicitly marks
    as out of scope, pause and flag it: "The plan scopes this out — want me to add it,
    or keep it deferred?" Do not silently expand scope.
+
+7. **Delegate phase E2E checklists to `e2e-checklist`** — At every completed phase boundary,
+   run the `e2e-checklist` skill to write `e2e-checklist.md` + `e2e-checklist.docx` in
+   `<e2e_root>/<project>/<plan>/<phase>/` (confirming `<e2e_root>`, default `~/brain-dump/e2e`,
+   first) so human QA and `/e2e-runner` can verify the phase immediately.
