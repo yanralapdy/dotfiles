@@ -121,3 +121,6 @@ mcp.json
 *access_token*
 # pi-peer runtime agent registrations (pid, socket, cwd) — per machine, stale once the agent exits
 pi/.config/pi/peer/projects/
+
+# cmux pi extension runtime lock
+pi/.config/pi/agent/extensions/.cmux-session.lock

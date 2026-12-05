@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "1.6.1",
+  "lastChangelogVersion": "1.8.0",
   "defaultProvider": "kiro-api",
-  "defaultModel": "auto",
+  "defaultModel": "claude-opus-5.5",
   "defaultThinkingLevel": "high",
   "skills": [
     "~/.config/kiro/skills"
